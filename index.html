@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="World Conquest">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>World Conquest</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div id="app">
+    <section id="menuScreen" class="screen active">
+      <div class="brand">
+        <div class="globe" aria-hidden="true"></div>
+        <p class="kicker">Strategia a turni</p>
+        <h1>World Conquest</h1>
+        <p>Conquista territori, incassa carte e guida eserciti in una sfida locale contro bot veloci.</p>
+      </div>
+      <div class="menu-actions">
+        <button class="primary" id="newGameBtn">Nuova partita</button>
+        <button id="loadGameBtn">Carica salvataggio</button>
+        <button id="rulesMenuBtn">Regole</button>
+      </div>
+    </section>
+
+    <section id="setupScreen" class="screen">
+      <header class="setup-head">
+        <button class="icon-btn" id="backMenuBtn" aria-label="Torna al menu">‹</button>
+        <h2>Setup partita</h2>
+      </header>
+      <form id="setupForm" class="setup-form">
+        <label>
+          Giocatori
+          <select id="playerCount">
+            <option>2</option>
+            <option>3</option>
+            <option selected>4</option>
+            <option>5</option>
+            <option>6</option>
+          </select>
+        </label>
+        <label>
+          Umani
+          <select id="humanCount">
+            <option selected>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+          </select>
+        </label>
+        <label>
+          Difficoltà bot
+          <select id="botDifficulty">
+            <option value="easy">Rapida</option>
+            <option value="normal" selected>Normale</option>
+            <option value="hard">Aggressiva</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Vittoria</legend>
+          <label class="radio-row"><input type="radio" name="victoryMode" value="total" checked> Conquista totale</label>
+          <label class="radio-row"><input type="radio" name="victoryMode" value="objectives"> Obiettivi segreti</label>
+        </fieldset>
+        <button class="primary" type="submit">Inizia</button>
+      </form>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <header class="hud">
+        <div>
+          <span class="label">Giocatore</span>
+          <strong id="hudPlayer">-</strong>
+        </div>
+        <div>
+          <span class="label">Fase</span>
+          <strong id="hudPhase">-</strong>
+        </div>
+        <div>
+          <span class="label">Turno</span>
+          <strong id="hudTurn">1</strong>
+        </div>
+        <div>
+          <span class="label">Armate</span>
+          <strong id="hudArmies">0</strong>
+        </div>
+      </header>
+
+      <main class="map-shell">
+        <div id="mapViewport" class="map-viewport">
+          <svg id="worldMap" viewBox="0 0 1160 670" role="img" aria-label="Mappa del mondo di World Conquest">
+            <g id="mapLayer"></g>
+          </svg>
+        </div>
+        <div id="toast" class="toast" aria-live="polite"></div>
+      </main>
+
+      <aside id="log" class="event-log" aria-label="Log eventi"></aside>
+
+      <nav class="action-panel">
+        <div class="selection" id="selectionInfo">Tocca un territorio</div>
+        <div class="actions">
+          <button id="placeBtn">Piazza</button>
+          <button id="attackBtn">Attacca</button>
+          <button id="moveBtn">Sposta</button>
+          <button id="skipBtn">Salta</button>
+        </div>
+        <div class="utility-actions">
+          <button id="cardsBtn">Carte</button>
+          <button id="objectiveBtn">Obiettivo</button>
+          <button id="pauseBtn">Pausa</button>
+        </div>
+      </nav>
+    </section>
+
+    <section id="endScreen" class="screen">
+      <div class="end-card">
+        <p class="kicker">Fine partita</p>
+        <h2 id="winnerTitle">Vincitore</h2>
+        <div id="statsBox" class="stats"></div>
+        <button class="primary" id="restartBtn">Nuova partita</button>
+        <button id="endMenuBtn">Menu</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header>
+        <h2 id="modalTitle"></h2>
+        <button class="icon-btn" id="modalClose" aria-label="Chiudi">×</button>
+      </header>
+      <div id="modalBody" class="modal-body"></div>
+    </section>
+  </div>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>
